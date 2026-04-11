@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env sh
 
 BANNER=$(hostname)
 
@@ -11,7 +11,7 @@ then
 fi
 
 
-figlet "$BANNER" -c | lolcat -f
+figlet "$BANNER" -c | /usr/games/lolcat -f
 printf "\n"
 
 printf "\t%s \t\t\e[1mKernel\e[0m %s\n" "$DISTRIB_DESCRIPTION" "$(uname -r)"
@@ -26,7 +26,7 @@ SWAP=$(free -m | awk '/Swap/ { printf("%3.1f%%", "exit !$2;$3/$2*100") }')
 TIME=$(uptime | grep -ohe 'up .*' | sed 's/,/\ hours/g' | awk '{ printf $2" "$3 }')
 PROCESSES=$(ps aux | wc -l)
 IP=$(hostname -I)
-HEAVY_MEM=$(ps -eo cmd,%mem,%cpu --sort=-%mem | head -n 4 | lolcat -f --spread=2)
+HEAVY_MEM=$(ps -eo cmd,%mem,%cpu --sort=-%mem | head -n 4 | /usr/games/lolcat -f --spread=2)
 
 printf "\t\t\e[1mAs of:\e[0m %s\n\n" "$DATE"
 printf "\t\e[1mSystem Load:\e[0m\t%s\t\t\e[1mProcesses:\e[0m\t%s\n" "$LOAD" "$PROCESSES"

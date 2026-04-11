@@ -3,6 +3,8 @@
 # obtain the config file
 source /etc/simple-motd.conf
 
+USER=$(whoami)
+
 # if the config is not all, check the username
 if [ "$DISPLAY_TO" != "ALL" ] && [ "$DISPLAY_TO" == "$USER" ];
 then
